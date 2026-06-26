@@ -16,7 +16,7 @@ COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
-RUN CGO_ENABLED=1 GOOS=linux go build -o /app/server ./cmd/server
+RUN CGO_ENABLED=1 GOOS=linux go build -tags opencv -o /app/server ./cmd/server
 
 # ── Runtime stage ──────────────────────────────────────────────
 FROM debian:bookworm-slim AS runtime

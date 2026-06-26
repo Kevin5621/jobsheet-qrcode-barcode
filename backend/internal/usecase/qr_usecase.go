@@ -6,8 +6,8 @@ import (
 	"image"
 	"image/png"
 
-	qrcode "github.com/skip2/go-qrcode"
 	"github.com/google/uuid"
+	qrcode "github.com/skip2/go-qrcode"
 
 	"github.com/salesview/detect-qr/internal/domain"
 	"github.com/salesview/detect-qr/internal/repository"

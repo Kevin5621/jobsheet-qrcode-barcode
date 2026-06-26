@@ -13,7 +13,6 @@ import (
 	"github.com/boombuler/barcode/code128"
 	"github.com/boombuler/barcode/code39"
 	"github.com/boombuler/barcode/ean"
-	"github.com/boombuler/barcode/upce"
 	"github.com/google/uuid"
 
 	"context"
@@ -91,8 +90,8 @@ func (uc *BarcodeUsecase) renderBarcode(content, bType string) ([]byte, error) {
 		bc, err = code39.Encode(content, true, true)
 	case "EAN13":
 		bc, err = ean.Encode(content)
-	case "UPC-E", "UPCE":
-		bc, err = upce.Encode(content)
+	case "UPC-A", "UPC-E", "UPCE":
+		bc, err = ean.Encode(content)
 	default:
 		bc, err = code128.Encode(content)
 	}

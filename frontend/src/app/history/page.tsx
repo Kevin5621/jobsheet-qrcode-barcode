@@ -18,9 +18,9 @@ export default function HistoryPage() {
   const { data: barcodes, isLoading: loadingBarcodes } = useBarcodeHistory()
 
   const tabs: { id: Tab; label: string; count?: number }[] = [
-    { id: 'scans', label: 'Scans', count: scans?.total },
-    { id: 'qr', label: 'QR Codes', count: qrCodes?.total },
-    { id: 'barcodes', label: 'Barcodes', count: barcodes?.total },
+    { id: 'scans', label: 'Scans', count: scans?.total_count },
+    { id: 'qr', label: 'QR Codes', count: qrCodes?.total_count },
+    { id: 'barcodes', label: 'Barcodes', count: barcodes?.total_count },
   ]
 
   return (

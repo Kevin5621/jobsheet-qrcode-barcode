@@ -4,13 +4,13 @@ import (
 	"context"
 	"fmt"
 	"log"
-	"net/http"
+	nethttp "net/http"
 	"os"
 	"os/signal"
 	"syscall"
 	"time"
 
-	"github.com/salesview/detect-qr/internal/delivery/http"
+	httpdelivery "github.com/salesview/detect-qr/internal/delivery/http"
 	"github.com/salesview/detect-qr/internal/delivery/http/handler"
 	"github.com/salesview/detect-qr/internal/delivery/websocket"
 	"github.com/salesview/detect-qr/internal/repository"
@@ -63,7 +63,7 @@ func main() {
 	// ── Handlers ──────────────────────────────────────────────
 	wsHub := websocket.NewHub(scannerUC)
 
-	deps := http.RouterDeps{
+	deps := httpdelivery.RouterDeps{
 		Auth:    handler.NewAuthHandler(authUC),
 		QR:      handler.NewQRHandler(qrUC),
 		Barcode: handler.NewBarcodeHandler(barcodeUC),
@@ -73,9 +73,9 @@ func main() {
 		JWT:     jwtMgr,
 	}
 
-	router := http.NewRouter(deps)
+	router := httpdelivery.NewRouter(deps)
 
-	srv := &http.Server{
+	srv := &nethttp.Server{
 		Addr:         fmt.Sprintf(":%s", cfg.App.Port),
 		Handler:      router,
 		ReadTimeout:  30 * time.Second,
@@ -86,7 +86,7 @@ func main() {
 	// ── Graceful shutdown ─────────────────────────────────────
 	go func() {
 		log.Printf("server listening on :%s", cfg.App.Port)
-		if err = srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+		if err = srv.ListenAndServe(); err != nil && err != nethttp.ErrServerClosed {
 			log.Fatalf("server: %v", err)
 		}
 	}()

@@ -9,7 +9,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-salesview}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-salesview_secret}
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./database/migrations:/docker-entrypoint-initdb.d:ro
@@ -46,9 +46,20 @@ services:
       dockerfile: Dockerfile
     container_name: salesview_backend
     restart: unless-stopped
-    env_file: .env
     environment:
-      - APP_ENV=production
+      APP_ENV: ${APP_ENV:-development}
+      APP_PORT: ${APP_PORT:-8080}
+      APP_UPLOAD_DIR: ${APP_UPLOAD_DIR:-/app/uploads}
+      POSTGRES_HOST: ${POSTGRES_HOST:-postgres}
+      POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+      POSTGRES_DB: ${POSTGRES_DB:-salesview}
+      POSTGRES_USER: ${POSTGRES_USER:-salesview}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-salesview_secret}
+      REDIS_HOST: ${REDIS_HOST:-redis}
+      REDIS_PORT: ${REDIS_PORT:-6379}
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_secret}
+      JWT_SECRET: ${JWT_SECRET:-change_me_to_a_random_512bit_jwt_secret}
+      JWT_EXPIRY_HOURS: ${JWT_EXPIRY_HOURS:-24}
     ports:
       - "8080:8080"
     volumes:
@@ -68,7 +79,6 @@ services:
       dockerfile: Dockerfile
     container_name: salesview_frontend
     restart: unless-stopped
-    env_file: .env
     environment:
       - NODE_ENV=production
       - NEXT_PUBLIC_API_URL=http://nginx/api

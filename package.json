@@ -3,13 +3,13 @@
   "private": true,
   "packageManager": "pnpm@11.1.3",
   "scripts": {
-    "dev": "pnpm run dev:frontend",
+    "dev": "concurrently -k -n frontend,backend \"pnpm run dev:frontend\" \"pnpm run dev:backend\"",
     "dev:full": "docker compose up -d --wait postgres redis || true && concurrently -k -n frontend,backend \"pnpm run dev:frontend\" \"pnpm run dev:backend\"",
     "dev:frontend": "pnpm --dir frontend dev",
-    "dev:backend": "sh -c 'cd backend && POSTGRES_HOST=${POSTGRES_HOST:-localhost} POSTGRES_PORT=${POSTGRES_PORT:-5432} POSTGRES_DB=${POSTGRES_DB:-salesview} POSTGRES_USER=${POSTGRES_USER:-salesview} POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-salesview_secret} REDIS_HOST=${REDIS_HOST:-localhost} REDIS_PORT=${REDIS_PORT:-6379} REDIS_PASSWORD=${REDIS_PASSWORD:-redis_secret} go run ./cmd/server'",
+    "dev:backend": "sh ./scripts/dev-backend.sh",
     "build": "pnpm run build:frontend && pnpm run build:backend",
     "build:frontend": "pnpm --dir frontend build",
-    "build:backend": "sh -c 'cd backend && go build ./cmd/server'"
+    "build:backend": "sh ./scripts/build-backend.sh"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"

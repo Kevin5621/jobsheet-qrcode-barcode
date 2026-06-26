@@ -10,29 +10,24 @@ import (
 	"gocv.io/x/gocv"
 )
 
-// Scanner uses OpenCV to detect QR codes and barcodes from raw image bytes.
+// Scanner uses OpenCV to detect QR codes from raw image bytes.
 type Scanner struct {
-	qrDetector      gocv.QRCodeDetector
-	barcodeDetector gocv.BarcodeDetector
+	qrDetector gocv.QRCodeDetector
 }
 
 // NewScanner initialises the underlying OpenCV detectors.
 func NewScanner() *Scanner {
 	return &Scanner{
-		qrDetector:      gocv.NewQRCodeDetector(),
-		barcodeDetector: gocv.NewBarcodeDetector(),
+		qrDetector: gocv.NewQRCodeDetector(),
 	}
 }
 
 // Close releases OpenCV resources held by the scanner.
 func (s *Scanner) Close() {
 	s.qrDetector.Close()
-	s.barcodeDetector.Close()
 }
 
-// ScanFrame decodes QR codes and barcodes from a JPEG/PNG image byte slice.
-// It tries QR detection first; if nothing is found it falls back to the
-// multi-format barcode detector.
+// ScanFrame decodes QR codes from a JPEG/PNG image byte slice.
 func (s *Scanner) ScanFrame(imgBytes []byte) ([]ScanResult, error) {
 	mat, err := gocv.IMDecode(imgBytes, gocv.IMReadColor)
 	if err != nil {
@@ -49,8 +44,11 @@ func (s *Scanner) ScanFrame(imgBytes []byte) ([]ScanResult, error) {
 
 	points := gocv.NewMat()
 	defer points.Close()
-	content, ok := s.qrDetector.DetectAndDecode(mat, &points)
-	if ok && content != "" {
+	straightQr := gocv.NewMat()
+	defer straightQr.Close()
+
+	content := s.qrDetector.DetectAndDecode(mat, &points, &straightQr)
+	if content != "" {
 		bb := extractBBox(points)
 		results = append(results, ScanResult{
 			Content:     content,
@@ -59,26 +57,6 @@ func (s *Scanner) ScanFrame(imgBytes []byte) ([]ScanResult, error) {
 			BoundingBox: bb,
 		})
 		return results, nil
-	}
-
-	barcodePoints := gocv.NewMat()
-	defer barcodePoints.Close()
-	decoded, barcodeTypes, bOk := s.barcodeDetector.DetectAndDecode(mat, &barcodePoints)
-	if bOk && len(decoded) > 0 {
-		for i, val := range decoded {
-			if val == "" {
-				continue
-			}
-			t := "BARCODE"
-			if i < len(barcodeTypes) {
-				t = barcodeTypeString(barcodeTypes[i])
-			}
-			results = append(results, ScanResult{
-				Content:   val,
-				CodeType:  t,
-				Timestamp: now,
-			})
-		}
 	}
 
 	return results, nil
@@ -124,22 +102,6 @@ func extractBBox(pts gocv.Mat) *BBox {
 		}
 	}
 	return &BBox{X: minX, Y: minY, Width: maxX - minX, Height: maxY - minY}
-}
-
-// barcodeTypeString converts the GoCV BarcodeType constant to a human-readable string.
-func barcodeTypeString(t gocv.BarcodeType) string {
-	m := map[gocv.BarcodeType]string{
-		gocv.BarcodeTypeEAN8:   "EAN8",
-		gocv.BarcodeTypeEAN13:  "EAN13",
-		gocv.BarcodeTypeUPCE:   "UPC-E",
-		gocv.BarcodeTypeUPCA:   "UPC-A",
-		gocv.BarcodeTypeISBN10: "ISBN10",
-		gocv.BarcodeTypeISBN13: "ISBN13",
-	}
-	if v, ok := m[t]; ok {
-		return v
-	}
-	return "BARCODE"
 }
 
 var _ = image.Rect

@@ -64,13 +64,14 @@ func main() {
 	wsHub := websocket.NewHub(scannerUC)
 
 	deps := httpdelivery.RouterDeps{
-		Auth:    handler.NewAuthHandler(authUC),
-		QR:      handler.NewQRHandler(qrUC),
-		Barcode: handler.NewBarcodeHandler(barcodeUC),
-		Scanner: handler.NewScannerHandler(scannerUC, store),
-		History: handler.NewHistoryHandler(historyUC),
-		WSHub:   wsHub,
-		JWT:     jwtMgr,
+		Auth:      handler.NewAuthHandler(authUC),
+		QR:        handler.NewQRHandler(qrUC),
+		Barcode:   handler.NewBarcodeHandler(barcodeUC),
+		Scanner:   handler.NewScannerHandler(scannerUC, store),
+		History:   handler.NewHistoryHandler(historyUC),
+		WSHub:     wsHub,
+		JWT:       jwtMgr,
+		UploadDir: cfg.App.UploadDir,
 	}
 
 	router := httpdelivery.NewRouter(deps)

@@ -21,6 +21,7 @@ type RouterDeps struct {
 	History *handler.HistoryHandler
 	WSHub   *websocket.Hub
 	JWT     *jwtutil.Manager
+	UploadDir string
 }
 
 // NewRouter builds and returns the Gin engine.
@@ -40,6 +41,11 @@ func NewRouter(deps RouterDeps) *gin.Engine {
 
 	// ── Global rate limit ─────────────────────────────────────
 	r.Use(middleware.RateLimit(100, time.Minute))
+
+	// Serve generated media files directly from the upload directory.
+	if deps.UploadDir != "" {
+		r.Static("/uploads", deps.UploadDir)
+	}
 
 	// ── Health check ──────────────────────────────────────────
 	r.GET("/health", func(c *gin.Context) {

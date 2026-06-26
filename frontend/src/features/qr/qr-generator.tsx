@@ -23,14 +23,14 @@ export function QRGenerator() {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       {/* Form */}
-      <div className="rounded-xl border border-secondary-700 bg-secondary-800/60 p-6">
+      <div className="rounded-xl border-2 border-slate-900 bg-white p-6 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)]">
         <div className="mb-6 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-600/20">
-            <QrCode className="h-5 w-5 text-primary-400" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-50 border-2 border-slate-900 shadow-[1.5px_1.5px_0px_0px_rgba(15,23,42,1)]">
+            <QrCode className="h-5 w-5 text-primary-600" />
           </div>
           <div>
-            <h2 className="font-semibold text-white">QR Code Generator</h2>
-            <p className="text-xs text-secondary-400">Convert any URL or text to QR code</p>
+            <h2 className="font-bold text-slate-900 font-handwritten text-lg">QR Code Generator</h2>
+            <p className="text-xs text-slate-500 font-handwritten">Convert any URL or text to QR code</p>
           </div>
         </div>
 
@@ -44,7 +44,7 @@ export function QRGenerator() {
           />
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-secondary-300">
+            <label className="text-sm font-bold text-slate-900 font-handwritten">
               Size: {size}px
             </label>
             <input
@@ -54,9 +54,9 @@ export function QRGenerator() {
               step={64}
               value={size}
               onChange={(e) => setSize(Number(e.target.value))}
-              className="accent-primary-500"
+              className="accent-slate-900 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer border border-slate-900"
             />
-            <div className="flex justify-between text-xs text-secondary-500">
+            <div className="flex justify-between text-xs text-slate-400 font-handwritten">
               <span>128px</span>
               <span>1024px</span>
             </div>
@@ -74,10 +74,10 @@ export function QRGenerator() {
         {lastGenerated ? (
           <QRPreview qr={lastGenerated} />
         ) : (
-          <div className="flex h-full min-h-64 items-center justify-center rounded-xl border border-dashed border-secondary-600 bg-secondary-800/30">
-            <div className="text-center">
-              <QrCode className="mx-auto mb-2 h-10 w-10 text-secondary-600" />
-              <p className="text-sm text-secondary-500">QR preview will appear here</p>
+          <div className="flex h-full min-h-64 items-center justify-center rounded-xl border-2 border-dashed border-slate-900 bg-slate-50/50">
+            <div className="text-center p-6">
+              <QrCode className="mx-auto mb-2 h-10 w-10 text-slate-400" />
+              <p className="text-sm text-slate-500 font-handwritten font-bold">QR preview will appear here</p>
             </div>
           </div>
         )}

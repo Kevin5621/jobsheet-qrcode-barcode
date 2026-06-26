@@ -29,13 +29,13 @@ export function BarcodePreview({ barcode }: BarcodePreviewProps) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-xl border border-secondary-700 bg-secondary-800/60 p-6">
-      <div className="flex w-full items-center justify-between">
-        <span className="text-sm font-medium text-secondary-300">Preview</span>
+    <div className="flex flex-col items-center gap-4 rounded-xl border-2 border-slate-900 bg-white p-6 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)]">
+      <div className="flex w-full items-center justify-between border-b border-slate-100 pb-2">
+        <span className="text-sm font-bold text-slate-900 font-handwritten">Preview</span>
         <Badge variant="info">{barcode.barcode_type}</Badge>
       </div>
 
-      <div className="relative h-28 w-full overflow-hidden rounded-lg border border-secondary-600 bg-white px-4 py-2">
+      <div className="relative h-28 w-full overflow-hidden rounded-lg border-2 border-slate-900 bg-white px-4 py-2 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
         {src && (
           <Image
             src={src}
@@ -47,8 +47,8 @@ export function BarcodePreview({ barcode }: BarcodePreviewProps) {
         )}
       </div>
 
-      <div className="w-full rounded-lg bg-secondary-900 px-3 py-2">
-        <p className="truncate text-sm font-mono text-secondary-300">{barcode.content}</p>
+      <div className="w-full rounded-lg bg-slate-50 border-2 border-slate-900 px-3 py-2 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
+        <p className="truncate text-sm font-mono text-slate-800">{barcode.content}</p>
       </div>
 
       <div className="flex w-full gap-2">

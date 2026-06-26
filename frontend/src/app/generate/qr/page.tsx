@@ -1,7 +1,7 @@
 import { Header } from '@/components/layout/header'
 import { QRGenerator } from '@/features/qr/qr-generator'
 
-export const metadata = { title: 'Generate QR Code — SalesView QR' }
+export const metadata = { title: 'Generate QR Code' }
 
 export default function GenerateQRPage() {
   return (

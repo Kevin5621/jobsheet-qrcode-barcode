@@ -1,7 +1,7 @@
 import { Header } from '@/components/layout/header'
 import { BarcodeGenerator } from '@/features/barcode/barcode-generator'
 
-export const metadata = { title: 'Generate Barcode — SalesView QR' }
+export const metadata = { title: 'Generate Barcode' }
 
 export default function GenerateBarcodePage() {
   return (

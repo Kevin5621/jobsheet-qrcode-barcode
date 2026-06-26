@@ -28,8 +28,8 @@ export function QRPreview({ qr }: QRPreviewProps) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-xl border border-secondary-700 bg-secondary-800/60 p-6">
-      <div className="relative h-56 w-56 rounded-lg overflow-hidden border border-secondary-600 bg-white p-2">
+    <div className="flex flex-col items-center gap-4 rounded-xl border-2 border-slate-900 bg-white p-6 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)]">
+      <div className="relative h-56 w-56 rounded-lg overflow-hidden border-2 border-slate-900 bg-white p-2 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
         {src && (
           <Image
             src={src}
@@ -41,8 +41,8 @@ export function QRPreview({ qr }: QRPreviewProps) {
         )}
       </div>
 
-      <div className="w-full rounded-lg bg-secondary-900 px-3 py-2">
-        <p className="truncate text-sm text-secondary-300">{qr.content}</p>
+      <div className="w-full rounded-lg bg-slate-50 border-2 border-slate-900 px-3 py-2 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
+        <p className="truncate text-sm text-slate-800 font-mono">{qr.content}</p>
       </div>
 
       <div className="flex w-full gap-2">

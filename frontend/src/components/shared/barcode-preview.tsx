@@ -29,13 +29,13 @@ export function BarcodePreview({ barcode }: BarcodePreviewProps) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-xl border-2 border-slate-900 bg-white p-6 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)]">
-      <div className="flex w-full items-center justify-between border-b border-slate-100 pb-2">
-        <span className="text-sm font-bold text-slate-900 font-handwritten">Preview</span>
+    <div className="flex flex-col items-center gap-3">
+      <div className="flex w-full items-center justify-between border-b border-slate-100 pb-1.5">
+        <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Preview</span>
         <Badge variant="info">{barcode.barcode_type}</Badge>
       </div>
 
-      <div className="relative h-28 w-full overflow-hidden rounded-lg border-2 border-slate-900 bg-white px-4 py-2 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
+      <div className="relative h-20 w-full overflow-hidden rounded-lg border border-slate-200 bg-white px-4 py-2">
         {src && (
           <Image
             src={src}
@@ -47,17 +47,17 @@ export function BarcodePreview({ barcode }: BarcodePreviewProps) {
         )}
       </div>
 
-      <div className="w-full rounded-lg bg-slate-50 border-2 border-slate-900 px-3 py-2 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
-        <p className="truncate text-sm font-mono text-slate-800">{barcode.content}</p>
+      <div className="w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-1.5">
+        <p className="truncate text-xs font-mono text-slate-800 text-center">{barcode.content}</p>
       </div>
 
       <div className="flex w-full gap-2">
         <Button variant="outline" size="sm" className="flex-1" onClick={handleCopy}>
-          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-          {copied ? 'Copied!' : 'Copy'}
+          {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+          {copied ? 'Copied' : 'Copy'}
         </Button>
         <Button variant="primary" size="sm" className="flex-1" onClick={handleDownload}>
-          <Download className="h-4 w-4" />
+          <Download className="h-3.5 w-3.5" />
           Download
         </Button>
       </div>

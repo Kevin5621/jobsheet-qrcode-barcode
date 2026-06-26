@@ -11,7 +11,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, label, error, hint, id, ...props }, ref) => (
     <div className="flex flex-col gap-1.5 w-full">
       {label && (
-        <label htmlFor={id} className="text-xs font-bold uppercase tracking-wider text-slate-950 font-handwritten">
+        <label htmlFor={id} className="text-xs font-semibold text-slate-700">
           {label}
         </label>
       )}
@@ -19,16 +19,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         ref={ref}
         id={id}
         className={cn(
-          'w-full rounded-lg border-2 border-slate-900 bg-white px-3 py-2 text-sm text-slate-900 font-handwritten',
-          'placeholder:text-slate-400 outline-none transition-all duration-150',
-          'focus:bg-slate-50/50 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]',
-          error ? 'border-danger-500' : 'border-slate-900',
+          'w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900',
+          'placeholder:text-slate-400 outline-none transition-colors',
+          'focus:border-slate-400',
+          error ? 'border-danger-500' : 'border-slate-200',
           className
         )}
         {...props}
       />
-      {error && <p className="text-xs text-danger-600 font-handwritten">{error}</p>}
-      {hint && !error && <p className="text-xs text-slate-500 font-handwritten">{hint}</p>}
+      {error && <p className="text-xs text-danger-600">{error}</p>}
+      {hint && !error && <p className="text-xs text-slate-400">{hint}</p>}
     </div>
   )
 )

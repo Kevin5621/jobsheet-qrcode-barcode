@@ -1,15 +1,13 @@
-import { Header } from '@/components/layout/header'
-import { RealtimeScanner } from '@/features/scanner/realtime-scanner'
+'use client'
 
-export const metadata = { title: 'Live Scanner' }
+import { useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 
 export default function ScannerPage() {
-  return (
-    <div>
-      <Header title="Live Scanner" subtitle="Real-time QR code and barcode scanning via webcam or image upload" />
-      <div className="p-6">
-        <RealtimeScanner />
-      </div>
-    </div>
-  )
+  const router = useRouter()
+  useEffect(() => {
+    router.replace('/')
+  }, [router])
+
+  return null
 }

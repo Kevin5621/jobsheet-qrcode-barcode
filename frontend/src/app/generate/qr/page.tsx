@@ -1,15 +1,13 @@
-import { Header } from '@/components/layout/header'
-import { QRGenerator } from '@/features/qr/qr-generator'
+'use client'
 
-export const metadata = { title: 'Generate QR Code' }
+import { useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 
 export default function GenerateQRPage() {
-  return (
-    <div>
-      <Header title="Generate QR Code" subtitle="Convert any URL or text into a scannable QR code" />
-      <div className="p-6">
-        <QRGenerator />
-      </div>
-    </div>
-  )
+  const router = useRouter()
+  useEffect(() => {
+    router.replace('/')
+  }, [router])
+
+  return null
 }

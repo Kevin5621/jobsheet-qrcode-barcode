@@ -13,12 +13,8 @@
   }
 
   body {
-    @apply bg-[#fafaf7] text-slate-900 antialiased;
+    @apply bg-slate-50 text-slate-900 antialiased;
     font-family: var(--font-inter), system-ui, sans-serif;
-  }
-
-  .font-handwritten {
-    font-family: var(--font-handwritten), cursive, sans-serif;
   }
 
   * {

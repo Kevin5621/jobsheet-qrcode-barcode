@@ -28,8 +28,12 @@ export function QRPreview({ qr }: QRPreviewProps) {
   }
 
   return (
-    <div className="flex flex-col items-center gap-4 rounded-xl border-2 border-slate-900 bg-white p-6 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)]">
-      <div className="relative h-56 w-56 rounded-lg overflow-hidden border-2 border-slate-900 bg-white p-2 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
+    <div className="flex flex-col items-center gap-3">
+      <div className="flex w-full items-center justify-between border-b border-slate-100 pb-1.5">
+        <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Preview</span>
+      </div>
+
+      <div className="relative h-44 w-44 rounded-lg overflow-hidden border border-slate-200 bg-white p-2">
         {src && (
           <Image
             src={src}
@@ -41,18 +45,18 @@ export function QRPreview({ qr }: QRPreviewProps) {
         )}
       </div>
 
-      <div className="w-full rounded-lg bg-slate-50 border-2 border-slate-900 px-3 py-2 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
-        <p className="truncate text-sm text-slate-800 font-mono">{qr.content}</p>
+      <div className="w-full rounded-lg bg-slate-50 border border-slate-200 px-3 py-1.5">
+        <p className="truncate text-xs text-slate-800 font-mono text-center">{qr.content}</p>
       </div>
 
       <div className="flex w-full gap-2">
         <Button variant="outline" size="sm" className="flex-1" onClick={handleCopy}>
-          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-          {copied ? 'Copied!' : 'Copy URL'}
+          {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+          {copied ? 'Copied' : 'Copy'}
         </Button>
         <Button variant="primary" size="sm" className="flex-1" onClick={handleDownload}>
-          <Download className="h-4 w-4" />
-          Download PNG
+          <Download className="h-3.5 w-3.5" />
+          Download
         </Button>
       </div>
 
@@ -60,10 +64,10 @@ export function QRPreview({ qr }: QRPreviewProps) {
         <Button
           variant="ghost"
           size="sm"
-          className="w-full"
+          className="w-full text-xs text-slate-500 hover:text-slate-900"
           onClick={() => downloadUrl(imageUrl(qr.svg_path), `qr-${qr.id}.svg`)}
         >
-          <Download className="h-4 w-4" />
+          <Download className="h-3 w-3 mr-1" />
           Download SVG
         </Button>
       )}

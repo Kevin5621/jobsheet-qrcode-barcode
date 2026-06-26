@@ -38,14 +38,14 @@ export function ScanResultOverlay({ results }: ScanResultOverlayProps) {
       {results.map((r, idx) => (
         <div
           key={idx}
-          className="flex items-start justify-between gap-3 rounded-lg border-2 border-slate-900 bg-success-50/40 p-3 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]"
+          className="flex items-start justify-between gap-3 rounded-lg border border-slate-200 bg-white p-3 shadow-xs"
         >
           <div className="flex-1 min-w-0">
             <div className="mb-1 flex items-center gap-2">
               <Badge variant="success">{r.code_type}</Badge>
-              <span className="text-xs text-slate-500 font-handwritten font-bold">{formatDate(r.timestamp)}</span>
+              <span className="text-xs text-slate-400 font-medium">{formatDate(r.timestamp)}</span>
             </div>
-            <p className="break-all text-sm text-slate-900 font-mono mt-1">{r.content}</p>
+            <p className="break-all text-xs text-slate-800 font-mono mt-1">{r.content}</p>
           </div>
 
           <div className="flex flex-shrink-0 gap-1">

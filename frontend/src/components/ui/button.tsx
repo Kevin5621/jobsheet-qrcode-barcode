@@ -8,17 +8,17 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses = {
-  primary:   'bg-primary-50 hover:bg-primary-100 text-slate-900 border-slate-900 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] hover:shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] hover:translate-y-[1px] active:translate-y-[3px] active:shadow-none',
-  secondary: 'bg-slate-100 hover:bg-slate-200 text-slate-900 border-slate-900 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] hover:shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] hover:translate-y-[1px] active:translate-y-[3px] active:shadow-none',
-  danger:    'bg-danger-50 hover:bg-[#ffe4e6] text-slate-900 border-slate-900 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] hover:shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] hover:translate-y-[1px] active:translate-y-[3px] active:shadow-none',
-  ghost:     'bg-transparent hover:bg-slate-100 text-slate-700 border-transparent shadow-none hover:shadow-none active:translate-y-0',
-  outline:   'bg-white hover:bg-slate-50 text-slate-900 border-slate-900 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] hover:shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] hover:translate-y-[1px] active:translate-y-[3px] active:shadow-none',
+  primary:   'bg-slate-900 hover:bg-slate-800 text-white border-transparent shadow-xs cursor-pointer',
+  secondary: 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-transparent cursor-pointer',
+  danger:    'bg-danger-600 hover:bg-danger-500 text-white border-transparent shadow-xs cursor-pointer',
+  ghost:     'bg-transparent hover:bg-slate-100 text-slate-700 border-transparent cursor-pointer',
+  outline:   'bg-white hover:bg-slate-50 text-slate-700 border-slate-200 shadow-xs cursor-pointer',
 }
 
 const sizeClasses = {
-  sm: 'px-3 py-1.5 text-xs rounded-md',
-  md: 'px-4 py-2 text-sm rounded-lg',
-  lg: 'px-6 py-3 text-base rounded-lg',
+  sm: 'px-3 py-1.5 text-xs',
+  md: 'px-4 py-2 text-sm',
+  lg: 'px-6 py-3 text-sm',
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -27,9 +27,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       ref={ref}
       disabled={disabled || loading}
       className={cn(
-        'inline-flex items-center justify-center gap-2 border-2 font-bold transition-all duration-150 font-handwritten select-none cursor-pointer',
+        'inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-colors select-none',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900',
-        'disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none',
+        'disabled:opacity-50 disabled:cursor-not-allowed',
         variantClasses[variant],
         sizeClasses[size],
         className

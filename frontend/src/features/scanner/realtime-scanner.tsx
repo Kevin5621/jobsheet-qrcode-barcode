@@ -78,7 +78,7 @@ export function RealtimeScanner() {
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       {/* Camera feed */}
       <div className="space-y-4">
-        <div className="relative overflow-hidden rounded-xl border-2 border-slate-900 bg-black shadow-[3px_3px_0px_0px_rgba(15,23,42,1)]">
+        <div className="relative overflow-hidden rounded-lg border border-slate-200 bg-black shadow-xs">
           <Webcam
             ref={webcamRef}
             screenshotFormat="image/jpeg"
@@ -90,11 +90,11 @@ export function RealtimeScanner() {
           {/* Scanning overlay indicator */}
           {isScanning && (
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div className="h-48 w-48 rounded-lg border-2 border-primary-400 opacity-80">
-                <div className="absolute left-0 top-0 h-6 w-6 border-l-4 border-t-4 border-primary-400 rounded-tl-sm" />
-                <div className="absolute right-0 top-0 h-6 w-6 border-r-4 border-t-4 border-primary-400 rounded-tr-sm" />
-                <div className="absolute bottom-0 left-0 h-6 w-6 border-b-4 border-l-4 border-primary-400 rounded-bl-sm" />
-                <div className="absolute bottom-0 right-0 h-6 w-6 border-b-4 border-r-4 border-primary-400 rounded-br-sm" />
+              <div className="h-48 w-48 rounded-lg border border-white/20 relative">
+                <div className="absolute left-0 top-0 h-4 w-4 border-l-2 border-t-2 border-emerald-500" />
+                <div className="absolute right-0 top-0 h-4 w-4 border-r-2 border-t-2 border-emerald-500" />
+                <div className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-emerald-500" />
+                <div className="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-emerald-500" />
               </div>
             </div>
           )}
@@ -102,15 +102,11 @@ export function RealtimeScanner() {
           {/* Status badge */}
           <div className="absolute left-3 top-3">
             <span
-              className={`inline-flex items-center gap-1.5 rounded border-2 border-slate-900 px-2.5 py-1 text-xs font-bold font-handwritten shadow-[1.5px_1.5px_0px_0px_rgba(15,23,42,1)] ${
-                isScanning
-                  ? 'bg-success-50 text-success-800'
-                  : 'bg-white text-slate-800'
-              }`}
+              className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[10px] font-semibold border bg-white/90 backdrop-blur-xs text-slate-800 shadow-xs border-slate-200`}
             >
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
-                  isScanning ? 'animate-pulse bg-success-650' : 'bg-slate-400'
+                  isScanning ? 'animate-pulse bg-emerald-500' : 'bg-slate-400'
                 }`}
               />
               {isScanning ? 'Scanning' : 'Stopped'}
@@ -152,7 +148,7 @@ export function RealtimeScanner() {
         </div>
 
         {error && (
-          <p className="rounded-lg border-2 border-slate-900 bg-danger-50 px-3 py-2 text-sm text-danger-700 font-handwritten font-bold shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
+          <p className="rounded-lg border border-red-200 bg-red-50/50 px-3 py-2 text-xs text-red-600">
             {error}
           </p>
         )}
@@ -161,10 +157,10 @@ export function RealtimeScanner() {
       {/* Results */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="font-bold text-slate-900 font-handwritten text-lg">
-            Scan Results
+          <h3 className="text-xs font-bold tracking-wider text-slate-400 uppercase">
+            Results
             {results.length > 0 && (
-              <span className="ml-2 rounded border border-slate-900 bg-slate-900 px-2 py-0.5 text-xs text-white">
+              <span className="ml-1.5 rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700">
                 {results.length}
               </span>
             )}
@@ -172,7 +168,7 @@ export function RealtimeScanner() {
           {results.length > 0 && (
             <button
               onClick={clearResults}
-              className="text-xs text-slate-400 hover:text-slate-650 hover:underline transition-colors cursor-pointer font-handwritten font-bold"
+              className="text-xs text-slate-400 hover:text-slate-600 transition-colors cursor-pointer font-medium"
             >
               Clear all
             </button>
@@ -181,10 +177,10 @@ export function RealtimeScanner() {
 
         <div className="max-h-96 space-y-2 overflow-y-auto">
           {results.length === 0 ? (
-            <div className="flex h-40 items-center justify-center rounded-xl border-2 border-dashed border-slate-900 bg-slate-50/50">
+            <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-slate-200 bg-slate-50/50">
               <div className="text-center p-4">
-                <CameraOff className="mx-auto mb-2 h-8 w-8 text-slate-400" />
-                <p className="text-sm text-slate-500 font-handwritten font-bold">Point camera at a QR code or barcode</p>
+                <CameraOff className="mx-auto mb-1.5 h-5 w-5 text-slate-350" />
+                <p className="text-xs text-slate-400">Ready to scan</p>
               </div>
             </div>
           ) : (
